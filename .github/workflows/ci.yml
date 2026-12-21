@@ -1,0 +1,147 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        id: checkout
+        uses: actions/checkout@v4.2.2
+      - name: Set up Python
+        id: python
+        uses: actions/setup-python@v5.6.0
+        with:
+          python-version: '3.13'
+      - name: Cache Poetry downloads
+        id: cache
+        uses: actions/cache@v4.2.3
+        with:
+          path: |
+            ~/.cache/pypoetry/cache
+            ~/.cache/pypoetry/artifacts
+          key: ${{ runner.os }}-python-3.13-poetry-${{ hashFiles('backend/poetry.lock') }}
+      - name: Install Poetry
+        id: poetry
+        run: python -m pip install poetry==2.5.3
+      - name: Install dependencies
+        id: install
+        run: make backend-install
+      - name: Run pytest
+        id: test
+        run: make backend-test
+      - name: Run Ruff lint
+        id: lint
+        run: make backend-lint
+      - name: Check Ruff formatting
+        id: format
+        run: make backend-format-check
+      - name: Run mypy
+        id: typecheck
+        run: make backend-typecheck
+      - name: Build distribution
+        id: build
+        run: make backend-build
+      - name: Summarize Python results
+        if: always()
+        run: |
+          {
+            echo "## Python CI"
+            if [ "${{ steps.python.outcome }}" = success ]; then python --version; else echo "Python 3.13: unavailable"; fi
+            if [ "${{ steps.poetry.outcome }}" = success ]; then poetry --version; else echo "Poetry 2.5.3: unavailable"; fi
+            echo
+            echo "| Step | Outcome |"
+            echo "| --- | --- |"
+            echo "| Checkout | ${{ steps.checkout.outcome }} |"
+            echo "| Python setup | ${{ steps.python.outcome }} |"
+            echo "| Dependency cache | ${{ steps.cache.outcome }} |"
+            echo "| Poetry installation | ${{ steps.poetry.outcome }} |"
+            echo "| Dependency installation | ${{ steps.install.outcome }} |"
+            echo "| pytest | ${{ steps.test.outcome }} |"
+            echo "| Ruff lint | ${{ steps.lint.outcome }} |"
+            echo "| Ruff format | ${{ steps.format.outcome }} |"
+            echo "| mypy | ${{ steps.typecheck.outcome }} |"
+            echo "| Distribution build | ${{ steps.build.outcome }} |"
+            echo
+            echo "**Overall: ${{ job.status }}**"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  react:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        id: checkout
+        uses: actions/checkout@v4.2.2
+      - name: Set up Node.js
+        id: node
+        uses: actions/setup-node@v4.4.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        id: install
+        run: make frontend-install
+      - name: Run ESLint
+        id: lint
+        run: make frontend-lint
+      - name: Check Prettier formatting
+        id: format
+        run: make frontend-format-check
+      - name: Detect frontend tests
+        id: test_config
+        working-directory: frontend
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.test ? 0 : 1)"; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Run frontend tests
+        id: test
+        if: steps.test_config.outputs.configured == 'true'
+        run: make frontend-test
+      - name: Run TypeScript checks
+        id: typecheck
+        run: make frontend-typecheck
+      - name: Build production bundle
+        id: build
+        run: make frontend-build
+      - name: Summarize React results
+        if: always()
+        run: |
+          {
+            echo "## React CI"
+            if [ "${{ steps.node.outcome }}" = success ]; then
+              echo "Node.js $(node --version)"
+              echo "npm $(npm --version)"
+            else
+              echo "Node.js 24 and npm: unavailable"
+            fi
+            echo
+            echo "| Step | Outcome |"
+            echo "| --- | --- |"
+            echo "| Checkout | ${{ steps.checkout.outcome }} |"
+            echo "| Node.js setup and npm cache | ${{ steps.node.outcome }} |"
+            echo "| Dependency installation | ${{ steps.install.outcome }} |"
+            echo "| ESLint | ${{ steps.lint.outcome }} |"
+            echo "| Prettier | ${{ steps.format.outcome }} |"
+            echo "| Test script detection | ${{ steps.test_config.outcome }} |"
+            echo "| Frontend tests | ${{ steps.test.outcome }} |"
+            echo "| TypeScript | ${{ steps.typecheck.outcome }} |"
+            echo "| Production build | ${{ steps.build.outcome }} |"
+            if [ "${{ steps.test_config.outputs.configured }}" = false ]; then
+              echo
+              echo "Frontend tests skipped: no test script is configured."
+            fi
+            echo
+            echo "**Overall: ${{ job.status }}**"
+          } >> "$GITHUB_STEP_SUMMARY"
