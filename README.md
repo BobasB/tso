@@ -1,6 +1,43 @@
 # TSO Adventure Simulator
 
-This repository is in the documentation and research phase for a local-first TSO battle and adventure planning application.
+This repository contains the foundation for a local-first TSO battle and adventure planning application. Simulation, optimization, and game datasets are not implemented yet.
+
+## Local setup
+
+Prerequisites: Python 3.13 or newer, [Poetry 2.x](https://python-poetry.org/docs/#installation), Node.js 24 and npm, and GNU Make. Install Poetry separately using its official instructions. If necessary, select your Python 3.13+ interpreter with `cd backend && poetry env use /path/to/python3.13` before installation.
+
+```sh
+make install
+make dev
+```
+
+Open http://localhost:5173 for the frontend, http://127.0.0.1:8000/docs for the API, or http://127.0.0.1:8000/api/v1/health for the health endpoint. The Vite development server proxies `/api` requests to the backend. Stop both servers with Ctrl+C.
+
+Alternatively, with Docker and Docker Compose installed, run `docker compose up --build` and stop it with Ctrl+C followed by `docker compose down`. The containers expose the same local ports. Rebuild after source changes; this baseline does not mount source files.
+
+## Commands
+
+Run these from the repository root:
+
+| Command | Purpose |
+| --- | --- |
+| `make install` | Install locked backend and frontend dependencies. |
+| `make test` | Run backend tests. |
+| `make lint` | Check Ruff, ESLint, and formatting. |
+| `make format` | Apply Ruff and Prettier formatting. |
+| `make typecheck` | Run mypy and TypeScript checks. |
+| `make backend-build` | Build the backend Python distributions. |
+| `make frontend-build` | Build the frontend for production. |
+| `make build` | Build both projects. |
+| `make dev` | Start both local development servers. |
+
+Poetry manages the Python environment and `backend/poetry.lock`; npm uses `frontend/package-lock.json`. After dependency changes, update the appropriate lockfile and commit it. The current frontend has no test runner; its build and typecheck validate the scaffold.
+
+## Structure and contributions
+
+`backend/app` contains HTTP and application infrastructure; `backend/engine` contains framework-independent domain packages; `backend/data` is reserved for sourced datasets. Tests are under `backend/tests`. The UI is under `frontend`, documentation under `docs`, and future automation belongs in `scripts` and `.github/workflows` (CI is tracked separately). Keep mechanics and data out of framework layers, add focused tests, run the commands above, and update relevant documentation with changes.
+
+## Documentation
 
 - Agent rules: [AGENTS.md](AGENTS.md)
 - Detailed agent workflow: [docs/AI_AGENT_GUIDELINES.md](docs/AI_AGENT_GUIDELINES.md)
