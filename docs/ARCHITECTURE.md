@@ -2,16 +2,16 @@
 
 ## Repository shape
 
-The initial repository is a foundation-only repository. Implementation is expected to follow the modular-monolith layout in the master prompt while avoiding premature infrastructure.
+The repository is a foundation-only modular monolith. `backend/app` holds application infrastructure, `backend/engine` holds independent domain packages, and `backend/data` is reserved for datasets. `frontend` contains the UI. The only implemented API behavior is the versioned `/api/v1/health` status endpoint; no battle or planning behavior is implemented.
 
 ## Boundaries
 
-- `engine/battle`: mechanics, simulation, statistics; framework-independent.
-- `engine/optimizer`: army, general, attack-plan, cost, and Pareto optimization.
-- `engine/adventure`: graph, state, completion, planning, and solver components.
-- `app/api`: HTTP contracts and request/job handling.
-- `app/db`, `app/models`, `app/schemas`, `app/services`: persistence and application wiring.
-- `data`: versioned, validated game datasets and provenance manifests.
+- `backend/engine/battle`: mechanics, simulation, statistics; framework-independent.
+- `backend/engine/optimizer`: army, general, attack-plan, cost, and Pareto optimization.
+- `backend/engine/adventure`: graph, state, completion, planning, and solver components.
+- `backend/app/api`: HTTP contracts and request/job handling.
+- `backend/app/db`, `backend/app/models`, `backend/app/schemas`, `backend/app/services`: persistence and application wiring.
+- `backend/data`: versioned, validated game datasets and provenance manifests.
 - `frontend`: React UI that consumes stable API contracts.
 
 ## Dependency direction
@@ -24,7 +24,7 @@ Game data is data, not executable logic. Typed effect records may represent appr
 
 ## Persistence
 
-SQLite is the initial local database. SQLAlchemy 2.x provides the persistence boundary. PostgreSQL remains a deployment option, not an MVP dependency.
+SQLite is the planned initial local database. SQLAlchemy 2.x provides the persistence boundary; no connection or models are configured yet. PostgreSQL remains a deployment option, not an MVP dependency.
 
 ## Jobs
 
