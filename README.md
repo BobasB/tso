@@ -22,7 +22,7 @@ Run these from the repository root:
 | Command | Purpose |
 | --- | --- |
 | `make install` | Install locked backend and frontend dependencies. |
-| `make test` | Run backend tests. |
+| `make test` | Run backend tests and frontend tests, if configured. |
 | `make lint` | Check Ruff, ESLint, and formatting. |
 | `make format` | Apply Ruff and Prettier formatting. |
 | `make typecheck` | Run mypy and TypeScript checks. |
@@ -33,9 +33,22 @@ Run these from the repository root:
 
 Poetry manages the Python environment and `backend/poetry.lock`; npm uses `frontend/package-lock.json`. After dependency changes, update the appropriate lockfile and commit it. The current frontend has no test runner; its build and typecheck validate the scaffold.
 
+## Continuous integration
+
+Pushes to `main` and pull requests targeting `main` run independent Python and React jobs. Python uses Python 3.13 and Poetry 2.5.3; React uses Node.js 24 and npm. Both install locked dependencies, cache dependency downloads, and publish individual check outcomes and an overall result in the GitHub Actions step summary. If a check fails, subsequent checks are reported as skipped, not passed.
+
+To run the same checks locally, install the prerequisites above, then run:
+
+```sh
+make backend-install backend-test backend-lint backend-format-check backend-typecheck backend-build
+make frontend-install frontend-lint frontend-format-check frontend-test frontend-typecheck frontend-build
+```
+
+`frontend-test` runs the npm `test` script when one is configured; otherwise it is skipped. The production frontend build also runs TypeScript checks.
+
 ## Structure and contributions
 
-`backend/app` contains HTTP and application infrastructure; `backend/engine` contains framework-independent domain packages; `backend/data` is reserved for sourced datasets. Tests are under `backend/tests`. The UI is under `frontend`, documentation under `docs`, and future automation belongs in `scripts` and `.github/workflows` (CI is tracked separately). Keep mechanics and data out of framework layers, add focused tests, run the commands above, and update relevant documentation with changes.
+`backend/app` contains HTTP and application infrastructure; `backend/engine` contains framework-independent domain packages; `backend/data` is reserved for sourced datasets. Tests are under `backend/tests`. The UI is under `frontend`, documentation under `docs`, and automation under `scripts` and `.github/workflows`. Keep mechanics and data out of framework layers, add focused tests, run the commands above, and update relevant documentation with changes.
 
 ## Documentation
 
