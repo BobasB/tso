@@ -1,0 +1,150 @@
+name: Research Task
+description: Investigate a question and document evidence, uncertainty, and findings.
+title: "[Research] "
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Summarize the research question.
+      placeholder: Add a concise research title
+    validations:
+      required: true
+  - type: textarea
+    id: research_goal
+    attributes:
+      label: Research Goal
+      description: State what decision or understanding this research should support.
+      placeholder: Describe the desired outcome without assuming the answer.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Explain why this research is needed and what is already known.
+      placeholder: Separate confirmed facts from assumptions or hypotheses.
+    validations:
+      required: false
+  - type: textarea
+    id: research_questions
+    attributes:
+      label: Research Questions
+      description: List the questions this investigation should answer.
+      placeholder: Keep questions specific and independently answerable.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Define what the investigation includes and excludes.
+      placeholder: Bound the research and identify exclusions.
+    validations:
+      required: true
+  - type: textarea
+    id: sources_to_investigate
+    attributes:
+      label: Sources to Investigate
+      description: Provide URLs or references to sources, including relevant dates or game versions. If no source is known yet, say so.
+      placeholder: List official sources first, then other references and their provenance.
+    validations:
+      required: true
+  - type: textarea
+    id: mechanic_evidence
+    attributes:
+      label: TSO Mechanics (if applicable)
+      description: For each mechanic, record the source URL/reference, mechanic description, verification status, and known limitations or uncertainties. Keep unverified information out of implemented game rules.
+      placeholder: |
+        Source URL/reference:
+        Mechanic description:
+        Verification status (unverified, community verified, game verified, or conflicting):
+        Known limitations/uncertainties:
+    validations:
+      required: false
+  - type: dropdown
+    id: verification_status
+    attributes:
+      label: Current Verification Status
+      description: Select the current evidence status. Do not mark a claim verified without supporting evidence.
+      options:
+        - Unverified
+        - Community verified
+        - Game verified
+        - Conflicting
+        - Not applicable
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Select the requested priority; maintainers may adjust it.
+      options:
+        - P0 - Critical
+        - P1 - High
+        - P2 - Medium
+        - P3 - Low
+    validations:
+      required: false
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      description: Provide a rough effort estimate; maintainers may adjust it.
+      options:
+        - XS
+        - S
+        - M
+        - L
+        - XL
+    validations:
+      required: false
+  - type: textarea
+    id: expected_deliverables
+    attributes:
+      label: Expected Deliverables
+      description: Specify the artifacts expected from the investigation.
+      placeholder: For example, a source matrix, findings, and unresolved questions.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Define verifiable conditions for considering the research complete.
+      placeholder: Include how claims and sources will be reviewed.
+    validations:
+      required: true
+  - type: textarea
+    id: documentation_requirements
+    attributes:
+      label: Documentation Requirements
+      description: Identify relevant research or specification documents to update.
+      placeholder: Record sources, verification status, and remaining uncertainty.
+    validations:
+      required: false
+  - type: textarea
+    id: additional_notes
+    attributes:
+      label: Additional Notes
+      description: Add any other relevant information.
+    validations:
+      required: false
+  - type: textarea
+    id: agent_instructions
+    attributes:
+      label: Agent Instructions
+      value: |
+        Before implementation:
+        - Read `AGENTS.md` and relevant documentation; understand the existing architecture and conventions.
+        - Follow the issue scope, avoid unrelated changes, and identify dependencies or blockers.
+        - Do not redefine established architecture or game mechanics. Flag architectural decisions and follow the ADR process.
+        - Distinguish verified facts from assumptions and hypotheses. Never silently turn unverified research into implemented game rules.
+
+        During and after implementation:
+        - Write or update tests when implementation is in scope, run relevant validation commands, and update documentation when needed.
+        - Report what was implemented and verified; never claim a test passed unless it was executed.
+        - Create a Pull Request referencing this issue.
+    validations:
+      required: true

@@ -1,0 +1,125 @@
+name: Infrastructure / DevOps
+description: Propose a reliability, security, or developer-infrastructure change.
+title: "[Infrastructure] "
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Summarize the infrastructure change.
+      placeholder: Add a concise title
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: State the outcome this infrastructure task should achieve.
+    validations:
+      required: true
+  - type: textarea
+    id: current_state
+    attributes:
+      label: Current State
+      description: Describe the current behavior, configuration, or operational gap.
+    validations:
+      required: true
+  - type: textarea
+    id: desired_state
+    attributes:
+      label: Desired State
+      description: Describe the expected behavior after the change.
+    validations:
+      required: true
+  - type: textarea
+    id: technical_requirements
+    attributes:
+      label: Technical Requirements
+      description: Record compatibility, platform, performance, or operational constraints.
+    validations:
+      required: false
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Define included work and explicit exclusions.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Identify prerequisites, services, owners, or blockers.
+      placeholder: Write "None known" if there are no dependencies.
+    validations:
+      required: false
+  - type: textarea
+    id: security_considerations
+    attributes:
+      label: Security Considerations
+      description: Consider access control, secrets, data exposure, and relevant threat scenarios.
+      placeholder: Do not include credentials or secret values. State risks or write "None identified" with a brief reason.
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Select the requested priority; maintainers may adjust it.
+      options:
+        - P0 - Critical
+        - P1 - High
+        - P2 - Medium
+        - P3 - Low
+    validations:
+      required: false
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      description: Provide a rough effort estimate; maintainers may adjust it.
+      options:
+        - XS
+        - S
+        - M
+        - L
+        - XL
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: List verifiable outcomes, including relevant reliability and security behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: validation_requirements
+    attributes:
+      label: Validation Requirements
+      description: Describe safe checks for functionality, security, and operational reliability.
+    validations:
+      required: true
+  - type: textarea
+    id: documentation_requirements
+    attributes:
+      label: Documentation Requirements
+      description: Note runbooks, setup instructions, or configuration documentation to update.
+    validations:
+      required: false
+  - type: textarea
+    id: agent_instructions
+    attributes:
+      label: Agent Instructions
+      value: |
+        Before implementation:
+        - Read `AGENTS.md` and relevant documentation; understand the existing architecture and conventions.
+        - Follow the issue scope, avoid unrelated changes, and identify dependencies or blockers.
+        - Do not redefine established architecture or game mechanics. Flag architectural decisions and follow the ADR process.
+
+        During and after implementation:
+        - Write or update tests, run relevant validation commands, and update documentation when needed.
+        - Report what was implemented and verified; never claim a test passed unless it was executed.
+        - Create a Pull Request referencing this issue.
+    validations:
+      required: true
