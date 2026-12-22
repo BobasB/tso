@@ -1,4 +1,4 @@
-# ADR-22-12-26: Domain engine isolation
+# ADR-2026-12-22: Domain engine isolation
 
 ## Status
 
@@ -44,4 +44,4 @@ The existing documented dependency rules remain applicable independently of this
 - [Architecture and dependency direction](../ARCHITECTURE.md)
 - [AI Agent Guidelines](../AI_AGENT_GUIDELINES.md)
 - [Backend engine packages](../../backend/engine/)
-- [ADR-22-12-26-modular-monolith: Modular monolith](22-12-26-modular-monolith.md)
+- [ADR-2026-12-22-modular-monolith: Modular monolith](2026-12-22-modular-monolith.md)

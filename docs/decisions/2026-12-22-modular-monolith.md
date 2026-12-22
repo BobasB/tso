@@ -1,4 +1,4 @@
-# ADR-22-12-26: Modular monolith
+# ADR-2026-12-22: Modular monolith
 
 ## Status
 
@@ -20,7 +20,7 @@ The project is at foundation stage. Its architecture documentation describes a l
 
 ## Decision
 
-Continue the documented modular-monolith direction: keep application infrastructure and domain packages in the backend, reserve a separate area for game data, and have the frontend use the API. Do not split these components into independently deployed services as part of this direction. The engine's dependency boundary is addressed separately in [ADR-22-12-26-domain-engine-isolation](22-12-26-domain-engine-isolation.md).
+Continue the documented modular-monolith direction: keep application infrastructure and domain packages in the backend, reserve a separate area for game data, and have the frontend use the API. Do not split these components into independently deployed services as part of this direction. The engine's dependency boundary is addressed separately in [ADR-2026-12-22-domain-engine-isolation](2026-12-22-domain-engine-isolation.md).
 
 ## Alternatives Considered
 
@@ -44,4 +44,4 @@ The existing documented conventions remain applicable independently of this prop
 - [Architecture](../ARCHITECTURE.md)
 - [Project README](../../README.md)
 - [AI Agent Guidelines](../AI_AGENT_GUIDELINES.md)
-- [ADR-22-12-26-domain-engine-isolation: Domain engine isolation](22-12-26-domain-engine-isolation.md)
+- [ADR-2026-12-22-domain-engine-isolation: Domain engine isolation](2026-12-22-domain-engine-isolation.md)
