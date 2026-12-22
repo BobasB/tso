@@ -59,6 +59,7 @@ Use the GitHub Issue Forms for feature requests, research, bug reports, technica
 - Agent rules: [AGENTS.md](AGENTS.md)
 - Detailed agent workflow: [docs/AI_AGENT_GUIDELINES.md](docs/AI_AGENT_GUIDELINES.md)
 - Specification and architecture: [docs/SPECIFICATION.md](docs/SPECIFICATION.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Architectural decisions and workflow: [docs/decisions/README.md](docs/decisions/README.md)
 - Battle mechanics and source audit: [docs/BATTLE_MECHANICS.md](docs/BATTLE_MECHANICS.md), [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)
 - Roadmap and M0-M3 plan: [docs/ROADMAP.md](docs/ROADMAP.md)
 

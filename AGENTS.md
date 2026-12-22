@@ -1,6 +1,8 @@
 # Agent Rules
 
 - Read `docs/AI_AGENT_GUIDELINES.md` and relevant docs before changing code or data.
+- Before implementation, review `docs/decisions/README.md` and relevant ADRs; follow Accepted decisions and identify whether a new ADR is needed.
+- Report conflicts with Accepted ADRs rather than silently overriding them. Propose changes for maintainer review; never independently mark an ADR Accepted or silently change an Accepted decision.
 - Do not invent TSO mechanics, unit statistics, formulas, or behavior. Unverified information must remain explicitly unverified.
 - Separate domain logic from API, database, UI, and game-data files.
 - Do not copy third-party code or artwork. Use source links and provenance instead.
