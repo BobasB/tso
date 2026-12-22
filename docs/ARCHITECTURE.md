@@ -1,5 +1,7 @@
 # Architecture
 
+Significant architectural decisions and their review status are tracked in the [ADR workflow and index](decisions/README.md).
+
 ## Repository shape
 
 The repository is a foundation-only modular monolith. `backend/app` holds application infrastructure, `backend/engine` holds independent domain packages, and `backend/data` is reserved for datasets. `frontend` contains the UI. The only implemented API behavior is the versioned `/api/v1/health` status endpoint; no battle or planning behavior is implemented.

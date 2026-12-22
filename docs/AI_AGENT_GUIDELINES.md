@@ -9,6 +9,14 @@
 5. Use GitHub Actions CI as the canonical runner for repository tests, lint, formatting, type checks, and builds; do not run these checks locally by default. Once changes are ready, create a focused commit and push it to `main` or push the branch and open/update a pull request targeting `main` so CI runs. Check the CI jobs for that exact commit until they complete, inspect failures, and report the run and actual results. Run local checks only to diagnose CI failures or when CI cannot be triggered.
 6. Review the final diff for secrets and unrelated changes.
 
+## Architectural decisions
+
+Before implementation, read [AGENTS.md](../AGENTS.md), relevant documentation, and the [ADR workflow and index](decisions/README.md). Identify relevant ADRs, follow all applicable Accepted decisions, and assess whether the task requires a new architectural decision. Existing project conventions still apply; a Proposed ADR is not an approved constraint.
+
+When a decision is needed, describe the problem, investigate reasonable alternatives, and create a Proposed ADR when appropriate. Reference it in the implementation pull request and identify work dependent on maintainer approval. If a task conflicts with an Accepted ADR, report the conflict rather than silently overriding it or choosing an easier conflicting architecture. Changes to Accepted decisions require a new ADR or an explicitly reviewed amendment as described in the workflow.
+
+In the pull request, reference relevant ADRs, state whether an existing ADR was followed, identify new proposals, and explain any deviations from Accepted decisions. Do not claim a Proposed ADR is approved. Only the maintainer may authorize acceptance; once Accepted, the decision is an architectural constraint.
+
 ## Architecture
 
 - Use a modular monolith.
