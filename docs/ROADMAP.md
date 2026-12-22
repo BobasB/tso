@@ -5,6 +5,19 @@
 Deliverables: repository structure, tooling, CI, core documentation, data/provenance conventions.
 Acceptance: clean setup instructions, automated formatting/lint commands, and no production mechanic data.
 
+Status: complete; the foundation issue and its follow-ups (#1, #12, #16, #20, and #22) are closed.
+
+Delivered:
+
+- Backend and frontend project scaffolds, a modular repository layout, local development instructions, Makefile commands, and Docker Compose setup (#1).
+- Independent Python and React CI jobs for pushes and pull requests targeting `main` (#12). The jobs install locked dependencies, run the configured test/lint/format/type-check/build commands, and publish step summaries. Frontend tests are skipped when no test script is configured.
+- Weekly, grouped Dependabot updates for GitHub Actions, backend Poetry dependencies, and frontend npm dependencies, with ecosystem-specific labels and open-PR limits (#16).
+- GitHub Issue Forms for feature requests, research, bugs, technical debt, and infrastructure/DevOps; blank issues are disabled (#20).
+- A Pull Request template covering issue linkage, implementation, validation, documentation, game mechanics/data provenance, architecture decisions, risks, and reviewer checks (#22).
+- Setup, testing, dependency-update, architecture, provenance, and agent-workflow documentation.
+
+M0 does not deliver game mechanics, production game datasets, battle simulation, or planning behavior. The API currently exposes only the versioned health endpoint. Frontend test execution remains conditional on adding a test script.
+
 ## M1 - Game Data Model
 
 Deliverables: typed Pydantic/SQLAlchemy-ready domain schemas, validation, provenance, profile JSON import/export.
@@ -55,13 +68,7 @@ Acceptance: saved plans reproduce with captured versions and seed.
 Deliverables: dataset coverage expansion, deployment, and regression process.
 Acceptance: compatibility checks and versioned migrations.
 
-## M0-M3 proposed execution plan
-
-### M0 - Foundation
-
-- Deliverables: Python/FastAPI/pytest/Ruff/mypy baseline, frontend scaffold, CI, Docker Compose, documentation index.
-- Acceptance: clean install, lint/type/test commands, and a documented first vertical slice.
-- Main risk: tooling churn delays domain work. Mitigation: scaffold only one backend and one frontend baseline.
+## M1-M3 proposed execution plan
 
 ### M1 - Typed game-data model
 
