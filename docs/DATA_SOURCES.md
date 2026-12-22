@@ -4,6 +4,10 @@
 
 2026-12-21.
 
+## Field inventory
+
+See the [M1 source-supported field inventory](research/m1-field-inventory.md) for a dated audit of source-backed fields, their verification status, conflicts, and M1 recommendations.
+
 ## Primary sources
 
 | Source | URL | Type | Use | Current assessment |
