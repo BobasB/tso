@@ -33,7 +33,7 @@ Run these from the repository root:
 
 Poetry manages the Python environment and `backend/poetry.lock`; npm uses `frontend/package-lock.json`. After dependency changes, update the appropriate lockfile and commit it. The current frontend has no test runner; its build and typecheck validate the scaffold.
 
-Dependabot checks GitHub Actions, backend Poetry dependencies, and frontend npm dependencies weekly, with at most three open version-update pull requests per ecosystem. These pull requests use ecosystem-specific commit prefixes and labels and run the existing CI checks when targeting `main`; review and merge them only after CI passes.
+Dependabot checks GitHub Actions, backend Poetry dependencies, and frontend npm dependencies weekly, grouping version updates into one pull request per ecosystem and allowing at most one open version-update pull request per ecosystem. Security update pull requests are handled separately. These pull requests use ecosystem-specific commit prefixes and labels and run the existing CI checks when targeting `main`; review and merge them only after CI passes.
 
 ## Continuous integration
 
