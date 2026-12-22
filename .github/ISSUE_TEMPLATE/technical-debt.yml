@@ -1,0 +1,118 @@
+name: Technical Debt
+description: Propose a focused, incremental improvement to existing code or tooling.
+title: "[Tech Debt] "
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Summarize the problem to address.
+      placeholder: Add a concise title
+    validations:
+      required: true
+  - type: textarea
+    id: problem_description
+    attributes:
+      label: Problem Description
+      description: Explain the concrete problem and its impact.
+    validations:
+      required: true
+  - type: textarea
+    id: current_implementation
+    attributes:
+      label: Current Implementation
+      description: Describe the relevant current behavior or design.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_improvement
+    attributes:
+      label: Proposed Improvement
+      description: Suggest the smallest useful improvement; avoid prescribing a broad redesign.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Explain why addressing this debt is worthwhile now.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Bound the change and identify explicit exclusions.
+      placeholder: Prefer a small, incremental change over unnecessary architectural complexity.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks
+      description: Note compatibility, maintenance, or delivery risks and how to reduce them.
+    validations:
+      required: false
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Select the requested priority; maintainers may adjust it.
+      options:
+        - P0 - Critical
+        - P1 - High
+        - P2 - Medium
+        - P3 - Low
+    validations:
+      required: false
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      description: Provide a rough effort estimate; maintainers may adjust it.
+      options:
+        - XS
+        - S
+        - M
+        - L
+        - XL
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: List outcomes that demonstrate the problem is resolved.
+      placeholder: Include checks that preserve existing behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: testing_requirements
+    attributes:
+      label: Testing Requirements
+      description: Identify focused tests and relevant validation commands.
+    validations:
+      required: false
+  - type: textarea
+    id: documentation_requirements
+    attributes:
+      label: Documentation Requirements
+      description: Note documentation that should be updated.
+    validations:
+      required: false
+  - type: textarea
+    id: agent_instructions
+    attributes:
+      label: Agent Instructions
+      value: |
+        Before implementation:
+        - Read `AGENTS.md` and relevant documentation; understand the existing architecture and conventions.
+        - Follow the issue scope, avoid unrelated changes, and identify dependencies or blockers.
+        - Do not redefine established architecture or game mechanics. Flag architectural decisions and follow the ADR process.
+
+        During and after implementation:
+        - Write or update tests, run relevant validation commands, and update documentation when needed.
+        - Report what was implemented and verified; never claim a test passed unless it was executed.
+        - Create a Pull Request referencing this issue.
+    validations:
+      required: true

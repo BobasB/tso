@@ -1,0 +1,140 @@
+name: Feature Request
+description: Propose a user-visible capability or improvement.
+title: "[Feature] "
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Summarize the requested result.
+      placeholder: Add a concise feature title
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What outcome should this feature achieve?
+      placeholder: Describe the expected result and who benefits.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Explain the problem or background motivating this request.
+      placeholder: Include relevant user needs, decisions, or links.
+    validations:
+      required: false
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: List the specific work included in this request.
+      placeholder: Use concrete, bounded items.
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of Scope
+      description: Note related work that should not be included.
+      placeholder: Clarify boundaries to avoid unrelated changes.
+    validations:
+      required: false
+  - type: textarea
+    id: functional_requirements
+    attributes:
+      label: Functional Requirements
+      description: Describe observable behavior the feature must provide.
+      placeholder: Use testable statements where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: technical_requirements
+    attributes:
+      label: Technical Requirements
+      description: Record known technical constraints without prescribing unnecessary design.
+      placeholder: Include relevant interfaces, compatibility, or performance needs.
+    validations:
+      required: false
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Identify prerequisites, related issues, or known blockers.
+      placeholder: Write "None known" if there are no dependencies.
+    validations:
+      required: false
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Select the requested priority; maintainers may adjust it.
+      options:
+        - P0 - Critical
+        - P1 - High
+        - P2 - Medium
+        - P3 - Low
+    validations:
+      required: false
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      description: Provide a rough effort estimate; maintainers may adjust it.
+      options:
+        - XS
+        - S
+        - M
+        - L
+        - XL
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: List verifiable conditions that define completion.
+      placeholder: Use observable outcomes that can be checked independently.
+    validations:
+      required: true
+  - type: textarea
+    id: testing_requirements
+    attributes:
+      label: Testing Requirements
+      description: Describe relevant tests and validation expectations.
+      placeholder: Identify important cases and project checks to run.
+    validations:
+      required: false
+  - type: textarea
+    id: documentation_requirements
+    attributes:
+      label: Documentation Requirements
+      description: Note documentation that should be added or updated.
+      placeholder: Write "None" if no documentation changes are expected.
+    validations:
+      required: false
+  - type: textarea
+    id: additional_notes
+    attributes:
+      label: Additional Notes
+      description: Add any other relevant information.
+    validations:
+      required: false
+  - type: textarea
+    id: agent_instructions
+    attributes:
+      label: Agent Instructions
+      value: |
+        Before implementation:
+        - Read `AGENTS.md` and relevant documentation; understand the existing architecture and conventions.
+        - Follow the issue scope, avoid unrelated changes, and identify dependencies or blockers.
+        - Do not redefine established architecture or game mechanics. Flag architectural decisions and follow the ADR process.
+
+        During and after implementation:
+        - Write or update tests, run relevant validation commands, and update documentation when needed.
+        - Report what was implemented and verified; never claim a test passed unless it was executed.
+        - Create a Pull Request referencing this issue.
+    validations:
+      required: true
