@@ -15,9 +15,11 @@ Closes #ISSUE_NUMBER
 
 ## Testing and Validation
 
-<!-- Required: Check only validations actually performed. For each category, give
-     the exact command or manual steps, actual result, and any failures or warnings.
-     Explain why any category is not applicable or could not be run. -->
+<!-- Required: GitHub Actions is the canonical runner for automated checks. Include
+     the CI run URL and commit SHA, and report each job/check's actual outcome,
+     including failures, skipped checks, or pending work. Do not claim a check passed
+     unless the CI result shows success. List local commands/manual checks only if
+     they were additionally performed. Explain why a category is not applicable. -->
 
 - [ ] Unit tests
 - [ ] Integration tests

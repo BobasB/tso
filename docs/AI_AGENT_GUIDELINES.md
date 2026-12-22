@@ -6,7 +6,7 @@
 2. Preserve existing work and make the smallest complete vertical change.
 3. For any mechanic, research sources before implementing it.
 4. Add provenance, tests, and documentation for every relevant rule.
-5. Validate targeted tests, lint/type checks, and public contracts.
+5. Use GitHub Actions CI as the canonical runner for repository tests, lint, formatting, type checks, and builds; do not run these checks locally by default. Once changes are ready, create a focused commit and push it to `main` or push the branch and open/update a pull request targeting `main` so CI runs. Check the CI jobs for that exact commit until they complete, inspect failures, and report the run and actual results. Run local checks only to diagnose CI failures or when CI cannot be triggered.
 6. Review the final diff for secrets and unrelated changes.
 
 ## Architecture

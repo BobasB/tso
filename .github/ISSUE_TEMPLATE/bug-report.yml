@@ -109,8 +109,8 @@ body:
         - Do not redefine established architecture or game mechanics. Flag architectural decisions and follow the ADR process.
 
         During and after implementation:
-        - Write or update tests, run relevant validation commands, and update documentation when needed.
-        - Report what was implemented and verified; never claim a test passed unless it was executed.
-        - Create a Pull Request referencing this issue.
+        - Write or update tests and documentation when needed. Use GitHub Actions CI as the canonical runner; do not run checks locally by default.
+        - Commit and push the change, then check CI for that exact commit. If working on a branch, open or update a pull request targeting `main`. Diagnose failures and rerun CI after fixes; use local checks only for diagnosis or if CI cannot run.
+        - Report the CI run and actual results; never claim a check passed unless CI reports success. Create a Pull Request referencing this issue.
     validations:
       required: true

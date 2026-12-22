@@ -39,7 +39,7 @@ Dependabot checks GitHub Actions, backend Poetry dependencies, and frontend npm 
 
 Pushes to `main` and pull requests targeting `main` run independent Python and React jobs. Python uses Python 3.13 and Poetry 2.5.3; React uses Node.js 24 and npm. Both install locked dependencies, cache dependency downloads, and publish individual check outcomes and an overall result in the GitHub Actions step summary. If a check fails, subsequent checks are reported as skipped, not passed.
 
-To run the same checks locally, install the prerequisites above, then run:
+GitHub Actions is the canonical runner for these checks. Push changes to `main` or open/update a pull request targeting `main`, then inspect the CI run for the commit. Local equivalents are available for diagnosing CI failures or when CI cannot be triggered:
 
 ```sh
 make backend-install backend-test backend-lint backend-format-check backend-typecheck backend-build
@@ -51,6 +51,8 @@ make frontend-install frontend-lint frontend-format-check frontend-test frontend
 ## Structure and contributions
 
 `backend/app` contains HTTP and application infrastructure; `backend/engine` contains framework-independent domain packages; `backend/data` is reserved for sourced datasets. Tests are under `backend/tests`. The UI is under `frontend`, documentation under `docs`, and automation under `scripts` and `.github/workflows`. Keep mechanics and data out of framework layers, add focused tests, run the commands above, and update relevant documentation with changes.
+
+Use the GitHub Issue Forms for feature requests, research, bug reports, technical debt, and infrastructure/DevOps work; blank issues are disabled. Pull Requests use the repository template and must link the related issue, describe implementation and documentation changes, and report only validations actually run. State explicitly whether game mechanics or data changed, include sources and verification status where applicable, and document risks or limitations.
 
 ## Documentation
 
