@@ -5,7 +5,7 @@ Architecture Decision Records (ADRs) preserve the context, reasoning, and histor
 ## Creating and reviewing a record
 
 1. Check this index and relevant documentation for existing decisions. Use an ADR for one significant decision, not routine implementation details.
-2. Copy [ADR_TEMPLATE.md](ADR_TEMPLATE.md), choose the next unused sequential number, and name the file `NNNN-short-description.md` using lowercase kebab-case. Never renumber existing records; resolve concurrent numbering collisions before merging.
+2. Copy [ADR_TEMPLATE.md](ADR_TEMPLATE.md) and name the file `DD-MM-YY-short-description.md` using the creation date and lowercase kebab-case. For example, `22-12-26-modular-monolith.md`. Date prefixes avoid number conflicts between concurrent ADR proposals. Never rename or reuse an existing record; resolve filename collisions by revising the description or creation date while preserving history.
 3. Describe the problem, decision drivers, realistic alternatives and trade-offs, citing evidence and related records. Set the status to **Proposed** and add the record to the index below.
 4. Link the ADR in the pull request, identify implementation that depends on approval, and request maintainer review. A proposed decision is not approval; do not claim otherwise.
 5. Only the maintainer may authorize acceptance. Record explicit approval in the ADR (for example, a link to the approving review) when changing its status to **Accepted**. A reviewed and explicitly rejected proposal becomes **Rejected**.
@@ -39,5 +39,5 @@ An ADR is generally unnecessary for small bug fixes, routine refactoring without
 
 | ADR | Title | Status |
 | --- | --- | --- |
-| [0001](0001-modular-monolith.md) | Modular monolith | Proposed |
-| [0002](0002-domain-engine-isolation.md) | Domain engine isolation | Proposed |
+| [22-12-26-modular-monolith](22-12-26-modular-monolith.md) | Modular monolith | Proposed |
+| [22-12-26-domain-engine-isolation](22-12-26-domain-engine-isolation.md) | Domain engine isolation | Proposed |

@@ -1,4 +1,4 @@
-# ADR-NNNN: Decision Title
+# ADR-DD-MM-YY: Decision Title
 
 ## Status
 
