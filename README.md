@@ -35,6 +35,8 @@ Poetry manages the Python environment and `backend/poetry.lock`; npm uses `front
 
 Dependabot checks GitHub Actions, backend Poetry dependencies, and frontend npm dependencies weekly, grouping version updates into one pull request per ecosystem and allowing at most one open version-update pull request per ecosystem. Security update pull requests are handled separately. These pull requests use ecosystem-specific commit prefixes and labels and run the existing CI checks when targeting `main`; review and merge them only after CI passes.
 
+Major updates to `@types/node` and `typescript` are ignored by Dependabot and must be reviewed and updated manually.
+
 ## Continuous integration
 
 Pushes to `main` and pull requests targeting `main` run independent Python and React jobs. Python uses Python 3.13 and Poetry 2.5.3; React uses Node.js 24 and npm. Both install locked dependencies, cache dependency downloads, and publish individual check outcomes and an overall result in the GitHub Actions step summary. If a check fails, subsequent checks are reported as skipped, not passed.
@@ -61,6 +63,6 @@ Use the GitHub Issue Forms for feature requests, research, bug reports, technica
 - Specification and architecture: [docs/SPECIFICATION.md](docs/SPECIFICATION.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Architectural decisions and workflow: [docs/decisions/README.md](docs/decisions/README.md)
 - Battle mechanics and source audit: [docs/BATTLE_MECHANICS.md](docs/BATTLE_MECHANICS.md), [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)
-- Roadmap and M0-M3 plan: [docs/ROADMAP.md](docs/ROADMAP.md)
+- Roadmap and M1-M3 execution plan: [docs/ROADMAP.md](docs/ROADMAP.md)
 
 No production Battle Engine behavior or game dataset should be implemented until the relevant mechanics are verified and documented. Blocking/locking is explicitly outside MVP scope.
