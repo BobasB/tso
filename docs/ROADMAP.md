@@ -5,7 +5,7 @@
 Deliverables: repository structure, tooling, CI, core documentation, data/provenance conventions.
 Acceptance: clean setup instructions, automated formatting/lint commands, and no production mechanic data.
 
-Status: complete; the foundation issue and its follow-ups (#1, #12, #16, #20, and #22) are closed.
+Status: complete; the foundation issue and its follow-ups (#1, #12, #16, #20, #22, and #24) are closed.
 
 Delivered:
 
@@ -14,6 +14,7 @@ Delivered:
 - Weekly, grouped Dependabot updates for GitHub Actions, backend Poetry dependencies, and frontend npm dependencies, with ecosystem-specific labels and open-PR limits (#16).
 - GitHub Issue Forms for feature requests, research, bugs, technical debt, and infrastructure/DevOps; blank issues are disabled (#20).
 - A Pull Request template covering issue linkage, implementation, validation, documentation, game mechanics/data provenance, architecture decisions, risks, and reviewer checks (#22).
+- An ADR workflow with a template, decision index, and review and approval process (#24).
 - Setup, testing, dependency-update, architecture, provenance, and agent-workflow documentation.
 
 M0 does not deliver game mechanics, production game datasets, battle simulation, or planning behavior. The API currently exposes only the versioned health endpoint. Frontend test execution remains conditional on adding a test script.
@@ -22,6 +23,8 @@ M0 does not deliver game mechanics, production game datasets, battle simulation,
 
 Deliverables: typed Pydantic/SQLAlchemy-ready domain schemas, validation, provenance, profile JSON import/export.
 Acceptance: definitions and instances are distinct; incomplete records are rejected or explicitly surfaced.
+
+Status: in progress (#2); implementation and acceptance verification remain incomplete. The domain-model and versioning ADRs are proposed and require maintainer approval before dependent implementation.
 
 ## M2 - Battle Mechanics Research
 
