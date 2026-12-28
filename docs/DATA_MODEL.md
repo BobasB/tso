@@ -50,7 +50,7 @@ metadata fields above, and required arrays `generals`, `talents`, `units`,
 `abilities`, `rulesets`, and `costs`. Costs are `EconomicCost` records with a
 catalog `id`. IDs must be unique within each collection. Dataset verification
 cannot exceed any contained record; deprecated records cannot appear in an
-active dataset. Cross-record references are not checked.
+active dataset. The loader does not resolve cross-record references.
 
 `load_dataset_json` and `load_dataset_file` parse and validate data without
 executing it. `DatasetLoadError` exposes a category and structured details:
@@ -65,6 +65,25 @@ and production-usable rules with formula IDs. Costs need resources or a
 production time. Abilities have no modeled mechanics and therefore prevent
 dataset-level production trust. This conservative check does not resolve
 references or establish that a dataset is fit for a particular calculation.
+
+`validate_dataset(dataset, instances=())` in `app.schemas.dataset_validation`
+returns a structured report with error and warning entries containing a code,
+offending record ID, and explanation. It resolves unit abilities and, for the
+separately supplied general instances, definitions and configured talents.
+Missing references and conflicting rules or duplicates are errors; deprecated
+references, incomplete records, untrusted provenance, version mismatches, and
+unverified rules are warnings. Each missing or deprecated reference is reported
+separately. The existing loader rejects duplicate catalog IDs before a dataset
+can be reported; the report also detects duplicates in supplied instances or
+already constructed datasets. No formula or resource catalog exists yet, so
+their identifiers cannot be resolved.
+
+`report.usable_for_optimization` is true only when the report has no errors or
+warnings; `report.reasons` contains the entries explaining rejection. This is
+a conservative dataset-wide gate, not evidence that a specific calculation is
+supported. In particular, unverified data and abilities without modeled
+effects cannot pass. It does not replace schema validation or the existing
+`is_trusted_for_production` provenance/completeness check.
 
 `Ruleset` carries an internal ID, provenance (including the game version or
 period), and rule references with optional formula IDs. Each rule exposes its

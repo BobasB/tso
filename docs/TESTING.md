@@ -22,6 +22,23 @@ Each reference fixture must include:
 - seed where deterministic;
 - open assumptions.
 
+## Synthetic dataset fixtures
+
+`backend/tests/fixtures/datasets/` contains invented data only, not game
+reference scenarios. Each JSON file has a header with source `synthetic test
+data`, dataset version, explicit unknown game version, `unverified` status,
+and open assumptions. Catalog IDs and referenced catalog IDs use the
+`synthetic-` prefix; general instance IDs must instead be canonical UUIDv4s.
+No synthetic fixture may claim verified status. The fixture-label test checks
+these requirements.
+
+`valid.json` defines a structurally valid dataset and instances. Other files
+replace named dataset collections in that baseline to express one failure
+kind. The test helper supplies the header's shared provenance and fixed source
+date to each record before loading. Fixtures are JSON data, not executable
+code, and tests need no network. A structurally valid synthetic dataset is
+still unverified and is never usable for production optimization.
+
 ## Statistical tests
 
 Monte Carlo tests use explicit seeds and tolerances. Tests must distinguish estimates from exact or guaranteed outcomes.

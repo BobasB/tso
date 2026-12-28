@@ -1,0 +1,18 @@
+{
+  "header": {
+    "source": "synthetic test data",
+    "dataset_version": "synthetic-v1",
+    "game_version": "unknown",
+    "verification_status": "unverified",
+    "open_assumptions": "All values and relationships are invented for tests."
+  },
+  "dataset": {
+    "generals": [{"id": "synthetic-general", "name": "Synthetic general", "army_capacity": 1}],
+    "talents": [{"id": "synthetic-talent", "name": "Synthetic talent", "effects": [{"kind": "additive", "target": "army_capacity", "amount": 1}]}],
+    "units": [{"id": "synthetic-unit", "name": "Synthetic unit", "category": "player", "ability_ids": ["synthetic-ability"]}],
+    "abilities": [{"id": "synthetic-ability", "name": "Synthetic ability"}],
+    "rulesets": [{"id": "synthetic-ruleset", "rules": [{"id": "synthetic-rule", "formula_id": "synthetic-formula", "audit_state": "unverified"}]}],
+    "costs": [{"id": "synthetic-cost", "resources": [{"resource_id": "synthetic-resource", "quantity": 1}]}]
+  },
+  "instances": [{"id": "00000000-0000-4000-8000-000000000001", "definition_id": "synthetic-general", "talents": [{"talent_id": "synthetic-talent", "level": 1}], "available": true}]
+}

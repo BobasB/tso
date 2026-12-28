@@ -1,0 +1,4 @@
+{
+  "header": {"source": "synthetic test data", "dataset_version": "synthetic-v1", "game_version": "unknown", "verification_status": "unverified", "open_assumptions": "All values are invented."},
+  "dataset": {"generals": [{"id": "synthetic-general", "name": "Synthetic general"}]}
+}
