@@ -43,6 +43,28 @@ trusted for production; `unknown` is an explicit unknown version marker.
 Mechanic audit states are represented separately from data verification status.
 Unknown fields are rejected, including in nested records.
 
+## Dataset format
+
+`Dataset` contains `schema_version`, a `provenance` object with the six
+metadata fields above, and required arrays `generals`, `talents`, `units`,
+`abilities`, `rulesets`, and `costs`. Costs are `EconomicCost` records with a
+catalog `id`. IDs must be unique within each collection. Dataset verification
+cannot exceed any contained record; deprecated records cannot appear in an
+active dataset. Cross-record references are not checked.
+
+`load_dataset_json` and `load_dataset_file` parse and validate data without
+executing it. `DatasetLoadError` exposes a category and structured details:
+`invalid_json`, `missing_field`, `unknown_field`, `unsupported_schema`,
+`duplicate_id`, `verification_mismatch`, or `invalid_field`.
+`dataset_json_schema()` generates the public versioned Pydantic JSON Schema.
+
+Production trust requires trusted dataset and record provenance, at least one
+record, and known general capacity, unit category, nonempty talent effects,
+and production-usable rules with formula IDs. Costs need resources or a
+production time. Abilities have no modeled mechanics and therefore prevent
+dataset-level production trust. This conservative check does not resolve
+references or establish that a dataset is fit for a particular calculation.
+
 `Ruleset` carries an internal ID, provenance (including the game version or
 period), and rule references with optional formula IDs. Each rule exposes its
 audit state and defaults to not production-usable; marking it production-usable
