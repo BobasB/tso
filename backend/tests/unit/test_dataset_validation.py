@@ -63,8 +63,23 @@ def test_fixtures_are_synthetic_and_unverified() -> None:
             for record in records:
                 assert record["id"].startswith("synthetic-")
                 assert "provenance" not in record
+                assert all(
+                    value.startswith("synthetic-")
+                    for value in record.get("ability_ids", [])
+                )
+                for resource in record.get("resources", []):
+                    assert resource["resource_id"].startswith("synthetic-")
                 for rule in record.get("rules", []):
                     assert rule["id"].startswith("synthetic-")
+                    assert rule.get("formula_id", "synthetic-").startswith("synthetic-")
+                    assert rule["audit_state"] != "verified"
+                    assert not rule.get("production_usable", False)
+        for instance in fixture.get("instances", []):
+            assert instance["definition_id"].startswith("synthetic-")
+            assert all(
+                item["talent_id"].startswith("synthetic-")
+                for item in instance["talents"]
+            )
 
 
 def test_valid_fixture_has_no_integrity_errors() -> None:
@@ -148,6 +163,42 @@ def test_incomplete_and_conflicting_records() -> None:
     assert any(
         issue.code == "conflicting_rule" and issue.record_id == "synthetic-ruleset"
         for issue in report.errors
+    )
+    assert not report.usable_for_optimization
+
+
+def test_incomplete_content_and_version_mismatches_are_reported() -> None:
+    dataset, _ = load_fixture("valid")
+    talent = dataset.talents[0].model_copy(update={"effects": ()})
+    unit = dataset.units[0].model_copy(update={"category": None})
+    ruleset = dataset.rulesets[0].model_copy(update={"rules": ()})
+    cost = dataset.costs[0].model_copy(update={"resources": ()})
+    provenance = talent.provenance.model_copy(update={"game_version": "other"})
+    talent = talent.model_copy(update={"provenance": provenance})
+    dataset = dataset.model_copy(
+        update={
+            "talents": (talent,),
+            "units": (unit,),
+            "rulesets": (ruleset,),
+            "costs": (cost,),
+        }
+    )
+    report = validate_dataset(dataset)
+    incomplete_ids = {
+        issue.record_id
+        for issue in report.warnings
+        if issue.code == "incomplete_record"
+    }
+    assert incomplete_ids == {
+        "synthetic-talent",
+        "synthetic-unit",
+        "synthetic-ability",
+        "synthetic-ruleset",
+        "synthetic-cost",
+    }
+    assert any(
+        issue.code == "version_mismatch" and issue.record_id == "synthetic-talent"
+        for issue in report.warnings
     )
     assert not report.usable_for_optimization
 
