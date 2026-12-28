@@ -74,6 +74,7 @@ class Dataset(DomainModel):
             *self.rulesets,
             *self.costs,
         )
+        ability_ids = {ability.id for ability in self.abilities}
         return (
             bool(records)
             and self.provenance.is_trusted_for_production()
@@ -87,6 +88,11 @@ class Dataset(DomainModel):
             and all(general.army_capacity is not None for general in self.generals)
             and all(talent.effects for talent in self.talents)
             and all(unit.category is not None for unit in self.units)
+            and all(
+                ability_id in ability_ids
+                for unit in self.units
+                for ability_id in unit.ability_ids
+            )
             and not self.abilities
             and all(
                 ruleset.rules

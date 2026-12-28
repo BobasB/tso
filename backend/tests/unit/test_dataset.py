@@ -15,6 +15,7 @@ from app.schemas.dataset import (
     load_dataset_file,
     load_dataset_json,
 )
+from app.schemas.dataset_validation import ValidationIssue, validate_dataset
 
 
 @pytest.fixture
@@ -232,6 +233,44 @@ def test_verification_and_incomplete_records(document: dict[str, object]) -> Non
         {"id": "ability", "name": "Ability", "provenance": verified}
     ]
     assert not load(document).is_trusted_for_production()
+
+
+def test_production_trust_rejects_missing_unit_ability(
+    document: dict[str, object],
+) -> None:
+    verified = {
+        "dataset_version": "synthetic",
+        "game_version": "synthetic-game",
+        "source": [
+            {
+                "title": "Synthetic",
+                "retrieved_at": "2026-01-01",
+                "url": "https://example.com",
+            }
+        ],
+        "updated_at": "2026-01-01T00:00:00Z",
+        "verified_at": "2026-01-01T00:00:00Z",
+        "verification_status": "game_verified",
+    }
+    document["provenance"] = verified
+    document["generals"] = []
+    document["units"] = [
+        {
+            "id": "unit",
+            "name": "Unit",
+            "category": "player",
+            "ability_ids": [],
+            "provenance": verified,
+        }
+    ]
+    assert load(document).is_trusted_for_production()
+
+    document["units"][0]["ability_ids"] = ["ghost"]  # type: ignore[index]
+    dataset = load(document)
+    assert validate_dataset(dataset).issues == (
+        ValidationIssue("error", "missing_reference", "unit", "Missing ability: ghost"),
+    )
+    assert not dataset.is_trusted_for_production()
 
 
 def test_schema_is_deterministic_and_versioned() -> None:
