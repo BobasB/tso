@@ -144,7 +144,9 @@ def test_assignment_cannot_exceed_known_bound(bound: str) -> None:
     assert UnitQuantityState(assigned=2).assigned == 2
 
 
-def test_quantity_state_round_trip(synthetic_records: dict[str, dict[str, object]]) -> None:
+def test_quantity_state_round_trip(
+    synthetic_records: dict[str, dict[str, object]],
+) -> None:
     state = UnitQuantityState.model_validate(
         {
             "availability": 5,
