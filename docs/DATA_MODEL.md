@@ -65,9 +65,10 @@ Production trust requires trusted dataset and record provenance, at least one
 record, known matching dataset/game versions, known general capacity and unit
 category, nonempty talent effects,
 and production-usable rules with formula IDs. Costs need resources or a
-production time. Abilities have no modeled mechanics and therefore prevent
-dataset-level production trust. This conservative check does not resolve
-references or establish that a dataset is fit for a particular calculation.
+production time. Unit ability IDs must resolve within the dataset. Abilities
+have no modeled mechanics and therefore prevent dataset-level production trust
+even when referenced IDs resolve. This conservative check does not establish
+that a dataset is fit for a particular calculation.
 
 `validate_dataset(dataset, instances=())` in `app.schemas.dataset_validation`
 returns a structured report with error and warning entries containing a code,
