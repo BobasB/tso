@@ -78,17 +78,25 @@ class Dataset(DomainModel):
             bool(records)
             and self.provenance.is_trusted_for_production()
             and all(record.provenance.is_trusted_for_production() for record in records)
+            and all(
+                record.provenance.dataset_version == self.provenance.dataset_version
+                and record.provenance.game_version == self.provenance.game_version
+                for record in records
+            )
             and all(general.army_capacity is not None for general in self.generals)
             and all(talent.effects for talent in self.talents)
             and all(unit.category is not None for unit in self.units)
             and not self.abilities
             and all(
                 ruleset.rules
-                and all(rule.formula_id and rule.production_usable for rule in ruleset.rules)
+                and all(
+                    rule.formula_id and rule.production_usable for rule in ruleset.rules
+                )
                 for ruleset in self.rulesets
             )
             and all(
-                cost.resources or cost.production_time is not None for cost in self.costs
+                cost.resources or cost.production_time is not None
+                for cost in self.costs
             )
         )
 
@@ -130,7 +138,9 @@ def load_dataset_json(document: str | bytes) -> Dataset:
     try:
         return Dataset.model_validate(data)
     except ValidationError as exc:
-        errors = exc.errors(include_url=False, include_context=False, include_input=False)
+        errors = exc.errors(
+            include_url=False, include_context=False, include_input=False
+        )
         categories = {
             "missing": "missing_field",
             "extra_forbidden": "unknown_field",

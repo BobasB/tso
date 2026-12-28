@@ -59,7 +59,7 @@ executing it. `DatasetLoadError` exposes a category and structured details:
 `dataset_json_schema()` generates the public versioned Pydantic JSON Schema.
 
 Production trust requires trusted dataset and record provenance, at least one
-record, and known general capacity, unit category, nonempty talent effects,
+record, matching dataset/game versions, and known general capacity, unit category, nonempty talent effects,
 and production-usable rules with formula IDs. Costs need resources or a
 production time. Abilities have no modeled mechanics and therefore prevent
 dataset-level production trust. This conservative check does not resolve
