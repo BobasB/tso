@@ -5,6 +5,7 @@ import app.schemas as domain
 
 BACKEND = Path(__file__).resolve().parents[2]
 
+
 def test_public_domain_exports() -> None:
     assert len(domain.__all__) == len(set(domain.__all__))
     assert all(hasattr(domain, name) for name in domain.__all__)
@@ -34,6 +35,8 @@ def test_domain_and_engine_do_not_import_frameworks() -> None:
             elif isinstance(node, ast.ImportFrom) and node.module:
                 names = [node.module]
                 names.extend(f"{node.module}.{alias.name}" for alias in node.names)
+            else:
+                continue
             for name in names:
                 assert not any(
                     name == prefix or name.startswith(f"{prefix}.")
