@@ -78,6 +78,21 @@ seconds with optional building context. Scarcity is an unverified application
 estimate, not a source-established game property. Missing optional values do
 not imply zero; duplicate resource IDs are rejected.
 
+## Profile format
+
+`Profile` contains a canonical UUIDv4 `id`, `schema_version`,
+`dataset_version`, `game_version`, and an array of independently identified
+`GeneralInstance` records. It contains no credentials, player-identifying
+fields, or unit quantities. General definitions and talents are referenced by
+stable catalog IDs, not copied into the profile.
+
+`import_profile` validates the document against a supplied `Dataset`.
+`export_profile` returns a JSON-compatible dictionary and
+`export_profile_json` returns canonical JSON text. Instances are sorted by ID
+and their talents by talent ID for export; the original input order is not
+part of the format's meaning. `profile_json_schema()` generates its public
+versioned JSON Schema.
+
 ## Adventure entities
 
 - `Adventure`: category, player classification, map, sectors, objectives, ruleset, and sources.
