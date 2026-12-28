@@ -20,7 +20,7 @@ from app.schemas.profile import (
 
 @pytest.fixture
 def dataset() -> Dataset:
-    provenance = {
+    provenance: dict[str, Any] = {
         "dataset_version": "synthetic-dataset",
         "game_version": "synthetic-game",
         "source": [],
@@ -34,11 +34,19 @@ def dataset() -> Dataset:
                 "schema_version": "1.0.0",
                 "provenance": provenance,
                 "generals": [
-                    {"id": "synthetic-general", "name": "Synthetic", "provenance": provenance}
+                    {
+                        "id": "synthetic-general",
+                        "name": "Synthetic",
+                        "provenance": provenance,
+                    }
                 ],
                 "talents": [
-                    {"id": f"synthetic-talent-{n}", "name": "Synthetic", "effects": [],
-                     "provenance": provenance}
+                    {
+                        "id": f"synthetic-talent-{n}",
+                        "name": "Synthetic",
+                        "effects": [],
+                        "provenance": provenance,
+                    }
                     for n in range(3)
                 ],
                 "units": [],
@@ -72,7 +80,9 @@ def document() -> dict[str, Any]:
     }
 
 
-def test_round_trip_and_stable_order(dataset: Dataset, document: dict[str, Any]) -> None:
+def test_round_trip_and_stable_order(
+    dataset: Dataset, document: dict[str, Any]
+) -> None:
     expected = export_profile_json(import_profile(document, dataset))
     for ordering in permutations(document["generals"]):
         candidate = deepcopy(document)
@@ -120,7 +130,9 @@ def test_malformed_version(
     assert error.value.category == "invalid_field"
 
 
-@pytest.mark.parametrize("field", ["schema_version", "id", "dataset_version", "game_version", "generals"])
+@pytest.mark.parametrize(
+    "field", ["schema_version", "id", "dataset_version", "game_version", "generals"]
+)
 def test_missing_fields(dataset: Dataset, document: dict[str, Any], field: str) -> None:
     del document[field]
     with pytest.raises(ProfileImportError) as error:
@@ -150,7 +162,9 @@ def test_version_mismatch(
         import_profile(document, dataset)
     assert error.value.category == "data_version_mismatch"
     assert error.value.details == {
-        "field": field, "expected": expected, "actual": "synthetic-other"
+        "field": field,
+        "expected": expected,
+        "actual": "synthetic-other",
     }
 
 

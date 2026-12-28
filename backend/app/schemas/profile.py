@@ -76,7 +76,9 @@ def import_profile(document: str | dict[str, object], dataset: Dataset) -> Profi
             "duplicate_id": "duplicate_id",
         }
         category = categories.get(errors[0]["type"], "invalid_field")
-        raise ProfileImportError(category, "profile validation failed", errors) from None
+        raise ProfileImportError(
+            category, "profile validation failed", errors
+        ) from None
 
     for field in ("dataset_version", "game_version"):
         expected = getattr(dataset.provenance, field)
@@ -115,7 +117,9 @@ def export_profile(profile: Profile) -> dict[str, object]:
             **general.model_dump(mode="json"),
             "talents": [
                 talent.model_dump(mode="json")
-                for talent in sorted(general.talents, key=lambda talent: talent.talent_id)
+                for talent in sorted(
+                    general.talents, key=lambda talent: talent.talent_id
+                )
             ],
         }
         for general in generals
