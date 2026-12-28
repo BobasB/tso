@@ -6,6 +6,17 @@ TSO Adventure Simulator is a local-first planning and combat-analysis applicatio
 
 This specification is a foundation for implementation. It does not assert unverified game mechanics.
 
+## Dataset compatibility
+
+The dataset format uses the exact supported canonical SemVer schema version
+`1.0.0`. Older and newer versions and unknown fields are rejected, including
+inside records; no migration is performed. The generated JSON Schema is
+available from `app.schemas.dataset.dataset_json_schema`. Schema version
+identifies the file contract, while `dataset_version` and `game_version` are
+opaque content provenance identifiers. The application version identifies
+the code release and is not a dataset compatibility field. See the
+[versioning ADR](decisions/2026-12-22-schema-data-application-versioning.md).
+
 ## MVP outcomes
 
 The MVP foundation must support:

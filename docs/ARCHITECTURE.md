@@ -45,4 +45,4 @@ A battle or guide result must retain:
 
 ## Cache invalidation
 
-Relevant dataset/ruleset changes invalidate battle and optimization caches; profile changes invalidate affected plans.
+Relevant dataset/ruleset changes invalidate battle and optimization caches; profile changes invalidate affected plans. Cache keys must distinguish profile, dataset, game, ruleset, and algorithm versions. Dataset schema version identifies the file contract separately from dataset content and application versions.
