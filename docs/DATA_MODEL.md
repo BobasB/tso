@@ -9,7 +9,10 @@
 - `CombatAbility`: controlled typed combat behavior.
 
 The shared Pydantic schemas are in `backend/app/schemas`, separate from
-persistence and engine behavior. Catalog IDs use lowercase ASCII letters and
+persistence and engine behavior. `app.schemas` exports the shared domain
+models, validation reports, dataset loaders, and profile interchange helpers;
+their individual modules also remain importable. These are Python library
+capabilities, not API endpoints or persisted SQLAlchemy models. Catalog IDs use lowercase ASCII letters and
 digits separated by single hyphens; player-owned instance IDs are canonical
 UUIDv4s. Definitions and instances have independent identities.
 

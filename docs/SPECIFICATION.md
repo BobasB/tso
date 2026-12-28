@@ -6,6 +6,10 @@ TSO Adventure Simulator is a local-first planning and combat-analysis applicatio
 
 This specification is a foundation for implementation. It does not assert unverified game mechanics.
 
+The dataset and profile contracts below are implemented as Python library
+functions, not as API endpoints, UI workflows, or persistent storage. The
+remaining MVP outcomes and modes are planned unless explicitly stated.
+
 ## Dataset compatibility
 
 The dataset format uses the exact supported canonical SemVer schema version

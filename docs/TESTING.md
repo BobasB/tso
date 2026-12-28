@@ -39,6 +39,16 @@ date to each record before loading. Fixtures are JSON data, not executable
 code, and tests need no network. A structurally valid synthetic dataset is
 still unverified and is never usable for production optimization.
 
+`backend/tests/integration/test_m1_data_flow.py` loads the synthetic dataset,
+validates it, imports a profile containing two independently configured
+instances, and verifies a deterministic export/import round trip. It also
+checks incompatible versions and the untrusted optimization gate.
+`backend/tests/unit/test_domain_import_boundary.py` checks the public schema
+exports and statically checks domain and engine imports for HTTP and
+persistence framework dependencies. Neither test uses a network or real game
+data. The usability report is a gate for future consumers; no optimizer exists
+yet to enforce it.
+
 ## Statistical tests
 
 Monte Carlo tests use explicit seeds and tolerances. Tests must distinguish estimates from exact or guaranteed outcomes.

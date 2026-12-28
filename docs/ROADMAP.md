@@ -24,7 +24,26 @@ M0 does not deliver game mechanics, production game datasets, battle simulation,
 Deliverables: typed Pydantic/SQLAlchemy-ready domain schemas, validation, provenance, profile JSON import/export.
 Acceptance: definitions and instances are distinct; incomplete records are rejected or explicitly surfaced.
 
-Status: in progress (#2); implementation and acceptance verification remain incomplete. The domain-model and versioning ADRs are proposed and require maintainer approval before dependent implementation.
+Status: implementation delivered; integration and maintainer acceptance remain in
+progress (#35, #2). No production game dataset or optimizer is delivered.
+
+Delivered:
+
+- Shared Pydantic definitions, independently configured general instances, unit,
+  talent, ability, ruleset, cost, and provenance records (#29–#31).
+- Versioned dataset and profile schemas, dataset loading, and deterministic
+  profile JSON import/export with stable IDs and compatibility checks (#32, #34).
+- Structured cross-record validation, a conservative optimization-usability
+  report, and unverified synthetic fixtures (#33).
+- End-to-end synthetic profile round-trip and framework import-boundary tests
+  (#35). Profile storage, management workflows, and UI remain planned (#5, #9);
+  mechanics research and optimization remain separate milestones (#3, #6).
+
+The domain-model and versioning ADR files say Accepted, while their index and
+parts of their text say Proposed; recorded approval is not identified there.
+Maintainer clarification and reconciliation are needed before treating the
+ADR status as settled (#2). SQLAlchemy persistence, schema migrations, and
+production data coverage are not M1 deliverables (#11).
 
 ## M2 - Battle Mechanics Research
 

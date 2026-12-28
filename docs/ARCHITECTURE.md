@@ -4,7 +4,7 @@ Significant architectural decisions and their review status are tracked in the [
 
 ## Repository shape
 
-The repository is a foundation-only modular monolith. `backend/app` holds application infrastructure, `backend/engine` holds independent domain packages, and `backend/data` is reserved for datasets. `frontend` contains the UI. The only implemented API behavior is the versioned `/api/v1/health` status endpoint; no battle or planning behavior is implemented.
+The repository is a local-first modular monolith. `backend/app` holds application infrastructure and shared Pydantic data schemas, `backend/engine` holds independent domain packages, and `backend/data` is reserved for datasets. `frontend` contains the UI. The only implemented API behavior is the versioned `/api/v1/health` status endpoint; dataset and profile operations are Python library functions, not HTTP endpoints. No battle or planning behavior is implemented.
 
 ## Boundaries
 
@@ -12,7 +12,8 @@ The repository is a foundation-only modular monolith. `backend/app` holds applic
 - `backend/engine/optimizer`: army, general, attack-plan, cost, and Pareto optimization.
 - `backend/engine/adventure`: graph, state, completion, planning, and solver components.
 - `backend/app/api`: HTTP contracts and request/job handling.
-- `backend/app/db`, `backend/app/models`, `backend/app/schemas`, `backend/app/services`: persistence and application wiring.
+- `backend/app/schemas`: shared data models, dataset validation, and profile interchange; no FastAPI or SQLAlchemy dependency in the domain modules.
+- `backend/app/db`, `backend/app/models`, `backend/app/services`: persistence and application wiring (not yet implemented).
 - `backend/data`: versioned, validated game datasets and provenance manifests.
 - `frontend`: React UI that consumes stable API contracts.
 
@@ -30,7 +31,7 @@ SQLite is the planned initial local database. SQLAlchemy 2.x provides the persis
 
 ## Jobs
 
-Long-running optimization and Monte Carlo jobs use a durable or local job model. HTTP endpoints enqueue work and expose status/result endpoints.
+Planned long-running optimization and Monte Carlo jobs will use a durable or local job model. Planned HTTP endpoints will enqueue work and expose status/result endpoints.
 
 ## Reproducibility
 
