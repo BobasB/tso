@@ -97,9 +97,21 @@ def test_missing_references(name: str, record_id: str, target: str) -> None:
 
 def test_multiple_missing_references_are_distinct() -> None:
     dataset, instances = load_fixture("valid")
-    dataset = dataset.model_copy(update={"generals": (), "talents": (), "abilities": ()})
+    dataset = dataset.model_copy(
+        update={"generals": (), "talents": (), "abilities": ()}
+    )
     errors = validate_dataset(dataset, instances).errors
     assert len([issue for issue in errors if issue.code == "missing_reference"]) == 3
+
+
+def test_duplicate_instances() -> None:
+    dataset, instances = load_fixture("valid")
+    changed = instances[0].model_copy(update={"available": False})
+    errors = validate_dataset(dataset, (*instances, changed)).errors
+    assert any(
+        issue.code == "conflicting_duplicate" and issue.record_id == INSTANCE_ID
+        for issue in errors
+    )
 
 
 def test_conflicting_duplicates_reported_and_loader_still_rejects() -> None:
@@ -107,7 +119,9 @@ def test_conflicting_duplicates_reported_and_loader_still_rejects() -> None:
     with pytest.raises(DatasetLoadError) as error:
         load_dataset_json(json.dumps(document))
     assert error.value.category == "duplicate_id"
-    generals = tuple(GeneralDefinition.model_validate(item) for item in document["generals"])
+    generals = tuple(
+        GeneralDefinition.model_validate(item) for item in document["generals"]
+    )
     dataset, _ = load_fixture("valid")
     dataset = dataset.model_copy(update={"generals": generals})
     report = validate_dataset(dataset)
@@ -116,7 +130,9 @@ def test_conflicting_duplicates_reported_and_loader_still_rejects() -> None:
         for issue in report.errors
     )
     identical = dataset.model_copy(update={"generals": (generals[0], generals[0])})
-    assert any(issue.code == "duplicate_id" for issue in validate_dataset(identical).errors)
+    assert any(
+        issue.code == "duplicate_id" for issue in validate_dataset(identical).errors
+    )
 
 
 def test_incomplete_and_conflicting_records() -> None:
@@ -138,6 +154,7 @@ def test_incomplete_and_conflicting_records() -> None:
 
 def test_deprecated_references_identify_referrers() -> None:
     dataset, instances = load_fixture("valid")
+
     def deprecated(record: Any) -> Any:
         return record.model_copy(
             update={
@@ -168,7 +185,9 @@ def test_verified_complete_dataset_can_be_usable() -> None:
     provenance = {
         "dataset_version": "example-v1",
         "game_version": "example-v1",
-        "source": [{"title": "Test", "retrieved_at": "2026-01-01", "local_artifact": "test"}],
+        "source": [
+            {"title": "Test", "retrieved_at": "2026-01-01", "local_artifact": "test"}
+        ],
         "updated_at": "2026-01-01T00:00:00Z",
         "verified_at": "2026-01-01T00:00:00Z",
         "verification_status": "game_verified",
@@ -183,6 +202,10 @@ def test_verified_complete_dataset_can_be_usable() -> None:
     assert report.usable_for_optimization
     assert not report.reasons
     incomplete = dataset.model_copy(
-        update={"generals": (dataset.generals[0].model_copy(update={"army_capacity": None}),)}
+        update={
+            "generals": (
+                dataset.generals[0].model_copy(update={"army_capacity": None}),
+            )
+        }
     )
     assert not validate_dataset(incomplete).usable_for_optimization
