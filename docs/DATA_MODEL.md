@@ -21,6 +21,12 @@ and has a nonnegative level; no game-specific level limit is assumed.
 Duplicate talent IDs within one instance are rejected. Whether referenced
 catalog entries exist is checked separately, not by these models.
 
+`MilitaryUnit` has a stable catalog ID, name, an explicitly nullable
+player/enemy category, and ability catalog IDs. `CombatAbility` is a
+provenanced catalog entry (ID and name), not executable behavior; resolving
+unknown ability IDs is deferred to dataset validation. No unit combat stats or
+ability mechanics are supplied.
+
 ## Provenance entities
 
 - `Ruleset`: rules and formula identifiers for a specific game period.
@@ -36,6 +42,18 @@ are not trusted. Only verified records with a known game version are considered
 trusted for production; `unknown` is an explicit unknown version marker.
 Mechanic audit states are represented separately from data verification status.
 Unknown fields are rejected, including in nested records.
+
+`Ruleset` carries an internal ID, provenance (including the game version or
+period), and rule references with optional formula IDs. Each rule exposes its
+audit state and defaults to not production-usable; marking it production-usable
+requires the `verified` audit state. This is separate from dataset provenance
+trust and does not itself verify a mechanic. Duplicate rule IDs are rejected.
+
+`EconomicCost` carries provenance inherited by its resource quantities,
+optional alternative scarcity estimate, and optional production time in
+seconds with optional building context. Scarcity is an unverified application
+estimate, not a source-established game property. Missing optional values do
+not imply zero; duplicate resource IDs are rejected.
 
 ## Adventure entities
 
@@ -56,6 +74,10 @@ Model unit quantities in separate fields:
 - losses;
 - survivors;
 - economic cost of losses.
+
+`UnitQuantityState` keeps these fields independently optional and nonnegative.
+When present, assigned quantity cannot exceed either initial quantity or
+availability. It does not derive losses, survivors, or costs.
 
 ## Talent effects
 
