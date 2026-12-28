@@ -15,7 +15,9 @@ from pydantic import (
     model_validator,
 )
 
-NonEmptyString = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1)]
+NonEmptyString = Annotated[
+    str, StringConstraints(strict=True, strip_whitespace=True, min_length=1)
+]
 CatalogId = Annotated[
     str, StringConstraints(strict=True, pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 ]
@@ -71,7 +73,9 @@ class SourceReference(DomainModel):
         if self.local_artifact is not None:
             path = PurePosixPath(self.local_artifact)
             if path.is_absolute() or ".." in path.parts or "\\" in self.local_artifact:
-                raise ValueError("local artifact must be a relative path without traversal")
+                raise ValueError(
+                    "local artifact must be a relative path without traversal"
+                )
         return self
 
 
@@ -91,9 +95,11 @@ class Provenance(DomainModel):
         ):
             if not self.source or self.verified_at is None:
                 raise ValueError("verified records require a source and verified_at")
-        elif self.verification_status == VerificationStatus.UNVERIFIED:
-            if self.verified_at is not None:
-                raise ValueError("unverified records cannot have verified_at")
+        elif (
+            self.verification_status == VerificationStatus.UNVERIFIED
+            and self.verified_at is not None
+        ):
+            raise ValueError("unverified records cannot have verified_at")
         return self
 
     def is_trusted_for_production(self) -> bool:

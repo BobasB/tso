@@ -54,7 +54,14 @@ def test_synthetic_provenance_round_trip_and_trust(
 
 @pytest.mark.parametrize(
     "field",
-    ["dataset_version", "game_version", "source", "updated_at", "verified_at", "verification_status"],
+    [
+        "dataset_version",
+        "game_version",
+        "source",
+        "updated_at",
+        "verified_at",
+        "verification_status",
+    ],
 )
 def test_synthetic_provenance_requires_every_field(
     synthetic_provenance: dict[str, object], field: str
@@ -77,25 +84,39 @@ def test_verified_requires_sources_and_date(
 def test_unverified_and_deprecated_are_not_trusted(
     synthetic_provenance: dict[str, object],
 ) -> None:
-    synthetic_provenance.update({"verification_status": "unverified", "verified_at": None})
-    assert not Provenance.model_validate(synthetic_provenance).is_trusted_for_production()
+    synthetic_provenance.update(
+        {"verification_status": "unverified", "verified_at": None}
+    )
+    assert not Provenance.model_validate(
+        synthetic_provenance
+    ).is_trusted_for_production()
     synthetic_provenance["verified_at"] = "2026-01-02T00:00:00Z"
     with pytest.raises(ValidationError):
         Provenance.model_validate(synthetic_provenance)
     synthetic_provenance["verification_status"] = "deprecated"
-    assert not Provenance.model_validate(synthetic_provenance).is_trusted_for_production()
-    synthetic_provenance.update({"verification_status": "game_verified", "game_version": "unknown"})
-    assert not Provenance.model_validate(synthetic_provenance).is_trusted_for_production()
+    assert not Provenance.model_validate(
+        synthetic_provenance
+    ).is_trusted_for_production()
+    synthetic_provenance.update(
+        {"verification_status": "game_verified", "game_version": "unknown"}
+    )
+    assert not Provenance.model_validate(
+        synthetic_provenance
+    ).is_trusted_for_production()
 
 
 @pytest.mark.parametrize("field", ["updated_at", "verified_at"])
-def test_naive_dates_rejected(synthetic_provenance: dict[str, object], field: str) -> None:
+def test_naive_dates_rejected(
+    synthetic_provenance: dict[str, object], field: str
+) -> None:
     synthetic_provenance[field] = "2026-01-01T00:00:00"
     with pytest.raises(ValidationError):
         Provenance.model_validate(synthetic_provenance)
 
 
-def test_unknown_fields_and_mutation_rejected(synthetic_provenance: dict[str, object]) -> None:
+def test_unknown_fields_and_mutation_rejected(
+    synthetic_provenance: dict[str, object],
+) -> None:
     extra = deepcopy(synthetic_provenance)
     extra["synthetic-extra"] = True
     with pytest.raises(ValidationError):
@@ -130,6 +151,10 @@ def test_synthetic_identifiers() -> None:
             catalog.validate_python(invalid)
     synthetic_id = str(uuid4())
     assert str(instance.validate_python(synthetic_id)) == synthetic_id
-    for invalid in (synthetic_id.upper(), "00000000-0000-1000-8000-000000000000", "synthetic"):
+    for invalid in (
+        synthetic_id.upper(),
+        "00000000-0000-1000-8000-000000000000",
+        "synthetic",
+    ):
         with pytest.raises(ValidationError):
             instance.validate_python(invalid)

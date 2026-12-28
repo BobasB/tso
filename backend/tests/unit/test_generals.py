@@ -51,14 +51,18 @@ def test_synthetic_definitions_round_trip(
 
 
 @pytest.mark.parametrize("field", ["id", "name", "provenance"])
-def test_general_required_fields(synthetic_general: dict[str, object], field: str) -> None:
+def test_general_required_fields(
+    synthetic_general: dict[str, object], field: str
+) -> None:
     del synthetic_general[field]
     with pytest.raises(ValidationError):
         GeneralDefinition.model_validate(synthetic_general)
 
 
 @pytest.mark.parametrize("field", ["id", "name", "provenance", "effects"])
-def test_talent_required_fields(synthetic_talent: dict[str, object], field: str) -> None:
+def test_talent_required_fields(
+    synthetic_talent: dict[str, object], field: str
+) -> None:
     del synthetic_talent[field]
     with pytest.raises(ValidationError):
         TalentDefinition.model_validate(synthetic_talent)
@@ -71,10 +75,17 @@ def test_talent_required_fields(synthetic_talent: dict[str, object], field: str)
         {"kind": "additive", "target": "synthetic-unknown", "amount": 1},
         {"kind": "additive", "target": "army_capacity", "amount": "1"},
         {"kind": "additive", "target": "army_capacity", "amount": float("nan")},
-        {"kind": "additive", "target": "army_capacity", "amount": 1, "code": "synthetic"},
+        {
+            "kind": "additive",
+            "target": "army_capacity",
+            "amount": 1,
+            "code": "synthetic",
+        },
     ],
 )
-def test_invalid_effects_rejected(synthetic_talent: dict[str, object], effect: object) -> None:
+def test_invalid_effects_rejected(
+    synthetic_talent: dict[str, object], effect: object
+) -> None:
     synthetic_talent["effects"] = [effect]
     with pytest.raises(ValidationError):
         TalentDefinition.model_validate(synthetic_talent)
