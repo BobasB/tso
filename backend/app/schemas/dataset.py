@@ -77,6 +77,7 @@ class Dataset(DomainModel):
         return (
             bool(records)
             and self.provenance.is_trusted_for_production()
+            and self.provenance.dataset_version.casefold() != "unknown"
             and all(record.provenance.is_trusted_for_production() for record in records)
             and all(
                 record.provenance.dataset_version == self.provenance.dataset_version

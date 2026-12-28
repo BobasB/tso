@@ -204,6 +204,18 @@ def test_verification_and_incomplete_records(document: dict[str, object]) -> Non
         {"id": "general", "name": "General", "army_capacity": 1, "provenance": verified}
     ]
     assert load(document).is_trusted_for_production()
+    unknown_dataset = {**verified, "dataset_version": "UNKNOWN"}
+    document["provenance"] = unknown_dataset
+    document["generals"] = [
+        {
+            "id": "general",
+            "name": "General",
+            "army_capacity": 1,
+            "provenance": unknown_dataset,
+        }
+    ]
+    assert not load(document).is_trusted_for_production()
+    document["provenance"] = verified
     document["generals"] = [
         {
             "id": "general",
