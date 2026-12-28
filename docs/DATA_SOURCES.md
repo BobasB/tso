@@ -7,6 +7,8 @@
 ## Field inventory
 
 See the [M1 source-supported field inventory](research/m1-field-inventory.md) for a dated audit of source-backed fields, their verification status, conflicts, and M1 recommendations.
+The [data model](DATA_MODEL.md#provenance-entities) describes source-reference
+and provenance validation; a valid reference does not itself verify a claim.
 
 ## Primary sources
 
