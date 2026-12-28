@@ -1,0 +1,4 @@
+{
+  "header": {"source": "synthetic test data", "dataset_version": "synthetic-v1", "game_version": "unknown", "verification_status": "unverified", "open_assumptions": "All values are invented."},
+  "dataset": {"rulesets": [{"id": "synthetic-ruleset", "rules": [{"id": "synthetic-rule", "formula_id": "synthetic-formula", "audit_state": "conflicting"}]}]}
+}
