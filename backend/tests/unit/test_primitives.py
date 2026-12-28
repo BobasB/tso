@@ -149,12 +149,15 @@ def test_synthetic_identifiers() -> None:
     for invalid in ("", "Synthetic", "-synthetic", "synthetic--id", "synthetic_1"):
         with pytest.raises(ValidationError):
             catalog.validate_python(invalid)
-    synthetic_id = str(uuid4())
+    synthetic_uuid = uuid4()
+    synthetic_id = str(synthetic_uuid)
     assert str(instance.validate_python(synthetic_id)) == synthetic_id
-    for invalid in (
+    assert instance.validate_python(synthetic_uuid) == synthetic_uuid
+    for invalid_instance in (
         synthetic_id.upper(),
         "00000000-0000-1000-8000-000000000000",
         "synthetic",
+        synthetic_uuid.bytes,
     ):
         with pytest.raises(ValidationError):
-            instance.validate_python(invalid)
+            instance.validate_python(invalid_instance)

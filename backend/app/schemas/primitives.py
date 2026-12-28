@@ -24,14 +24,16 @@ CatalogId = Annotated[
 
 
 def _canonical_uuid(value: object) -> object:
+    if isinstance(value, UUID):
+        return value
     if isinstance(value, str):
         try:
             parsed = UUID(value)
         except ValueError as exc:
             raise ValueError("instance ID must be a canonical UUIDv4") from exc
-        if str(parsed) != value:
-            raise ValueError("instance ID must be a canonical UUIDv4")
-    return value
+        if str(parsed) == value:
+            return value
+    raise ValueError("instance ID must be a canonical UUIDv4")
 
 
 InstanceId = Annotated[UUID4, BeforeValidator(_canonical_uuid)]
