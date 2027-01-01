@@ -39,7 +39,7 @@ An ADR is generally unnecessary for small bug fixes, routine refactoring without
 
 | ADR | Title | Status |
 | --- | --- | --- |
-| [2026-12-22-modular-monolith](2026-12-22-modular-monolith.md) | Modular monolith | Proposed |
-| [2026-12-22-domain-engine-isolation](2026-12-22-domain-engine-isolation.md) | Domain engine isolation | Proposed |
-| [2026-12-22-domain-model-location](2026-12-22-domain-model-location.md) | Domain model location and Pydantic usage | Proposed |
-| [2026-12-22-schema-data-application-versioning](2026-12-22-schema-data-application-versioning.md) | Schema, data, and application versioning | Proposed |
+| [2026-12-22-modular-monolith](2026-12-22-modular-monolith.md) | Modular monolith | Accepted |
+| [2026-12-22-domain-engine-isolation](2026-12-22-domain-engine-isolation.md) | Domain engine isolation | Accepted |
+| [2026-12-22-domain-model-location](2026-12-22-domain-model-location.md) | Domain model location and Pydantic usage | Accepted |
+| [2026-12-22-schema-data-application-versioning](2026-12-22-schema-data-application-versioning.md) | Schema, data, and application versioning | Accepted |
