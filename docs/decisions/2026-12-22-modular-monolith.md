@@ -4,13 +4,15 @@
 
 Accepted
 
+Approved by maintainer @BobasB on 2026-12-28; see [issue #53](https://github.com/BobasB/tso/issues/53).
+
 ## Date
 
 2026-12-22
 
 ## Context
 
-The project is at foundation stage. Its architecture documentation describes a local-first modular monolith, and the repository separates the application, domain engine, data, and frontend. Only the health API is implemented; battle simulation, optimization, and game datasets are not. Existing documentation establishes this direction, but explicit maintainer approval of an ADR has not been established.
+The project is at foundation stage. Its architecture documentation describes a local-first modular monolith, and the repository separates the application, domain engine, data, and frontend. Only the health API is implemented; battle simulation, optimization, and game datasets are not.
 
 ## Decision Drivers
 
@@ -37,7 +39,7 @@ These are alternatives for review, not claims about historical deliberations.
 
 ## Implementation Notes
 
-The existing documented conventions remain applicable independently of this proposal. Maintainer approval is needed before this record is Accepted. Persistence, background jobs, and domain capabilities are not established as implemented by this record.
+Persistence, background jobs, and domain capabilities are not established as implemented by this record.
 
 ## References
 

@@ -4,6 +4,8 @@
 
 Accepted
 
+Approved by maintainer @BobasB on 2026-12-28; see [issue #53](https://github.com/BobasB/tso/issues/53).
+
 ## Date
 
 2026-12-22
@@ -20,8 +22,7 @@ dependency.
 
 The [modular monolith](2026-12-22-modular-monolith.md) and
 [domain engine isolation](2026-12-22-domain-engine-isolation.md) ADRs are
-Proposed, not Accepted. This cross-component data-model decision needs its own
-review and does not approve or replace those proposals.
+Accepted. This cross-component data-model decision does not replace them.
 
 ## Decision Drivers
 
@@ -33,8 +34,8 @@ review and does not approve or replace those proposals.
 
 ## Decision
 
-Recommend placing shared M1 Pydantic domain schemas in `backend/app/schemas`,
-organized by domain, and allowing engine code to import them. These schema
+Place shared M1 Pydantic domain schemas in `backend/app/schemas`,
+organized by domain, and allow engine code to import them. These schema
 modules are a shared data boundary, despite their `app` location: they may
 depend on Pydantic and other framework-independent schema modules, but must not
 import FastAPI, SQLAlchemy, frontend code, application services, API modules, or
@@ -44,11 +45,11 @@ request/response schemas and persistence mappings may be separate where needed.
 
 The intended dependency direction remains `API -> services -> domain`,
 `UI -> API`, and `domain -> typed game data`: engine behavior consumes these
-typed records, not application wiring or raw dataset files. This is a proposed
-clarification of how shared types interact with the Proposed engine-isolation
-ADR, not permission for engine logic to import application infrastructure. It
-does make the engine depend on Pydantic and on a package under `app`, a trade-off
-that requires review alongside that ADR.
+typed records, not application wiring or raw dataset files. This clarifies how
+shared types interact with the Accepted engine-isolation ADR, without permitting
+engine logic to import application infrastructure. It does make the engine
+depend on Pydantic and on a package under `app`, a trade-off that applies
+alongside that ADR.
 
 Use `*Definition` for shared catalog definitions and `*Instance` for separately
 identified player-owned instances referencing a definition. Use `*Record` for
@@ -99,9 +100,6 @@ datasets or unverified game mechanics.
 
 ## Implementation Notes
 
-This ADR is Proposed. Explicit maintainer approval, recorded in this ADR, is
-required before it is Accepted and before the dependent M1 implementation
-starts. The initial maintainer direction to draft this option is not acceptance.
 The dependent issues are [#29](https://github.com/BobasB/tso/issues/29)
 (primitives and provenance), [#30](https://github.com/BobasB/tso/issues/30)
 (general and talent), [#31](https://github.com/BobasB/tso/issues/31) (military,
@@ -109,10 +107,8 @@ ability, ruleset, and cost), [#32](https://github.com/BobasB/tso/issues/32)
 (dataset), [#33](https://github.com/BobasB/tso/issues/33) (cross-entity
 validation and fixtures), [#34](https://github.com/BobasB/tso/issues/34)
 (profile I/O), and [#35](https://github.com/BobasB/tso/issues/35) (integration).
-Other approval dependencies, including #27, remain separate.
 
-No models or game mechanics are implemented by this record. Update architecture
-documentation only after acceptance.
+No models or game mechanics are implemented by this record.
 
 ## References
 

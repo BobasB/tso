@@ -4,13 +4,15 @@
 
 Accepted
 
+Approved by maintainer @BobasB on 2026-12-28; see [issue #53](https://github.com/BobasB/tso/issues/53).
+
 ## Date
 
 2026-12-22
 
 ## Context
 
-The architecture and agent guidelines prescribe independent battle, optimizer, and adventure domain packages, separate from HTTP, persistence, and UI concerns. The engine package structure exists, but its domain logic is not implemented. Explicit maintainer approval of an ADR for this boundary has not been established.
+The architecture and agent guidelines prescribe independent battle, optimizer, and adventure domain packages, separate from HTTP, persistence, and UI concerns. The engine package structure exists, but its domain logic is not implemented.
 
 ## Decision Drivers
 
@@ -37,7 +39,7 @@ These are alternatives for review, not claims about historical deliberations.
 
 ## Implementation Notes
 
-The existing documented dependency rules remain applicable independently of this proposal. Maintainer approval is needed before this record is Accepted. Empty packages are not evidence of implemented simulation or optimization.
+Empty packages are not evidence of implemented simulation or optimization.
 
 ## References
 

@@ -4,6 +4,8 @@
 
 Accepted
 
+Approved by maintainer @BobasB on 2026-12-28; see [issue #53](https://github.com/BobasB/tso/issues/53).
+
 ## Date
 
 2026-12-22
@@ -17,11 +19,10 @@ file. Dataset and ruleset changes also matter to reproducibility and cache
 invalidation. M10 mentions versioned migrations; M1 must not build a migration
 framework.
 
-The model-location decision is being drafted separately in
+The model-location decision is recorded separately in
 [#26](https://github.com/BobasB/tso/issues/26)
-([proposed ADR, PR #36](https://github.com/BobasB/tso/pull/36)). This proposal
-defines file contracts independently of their implementation location and
-does not assume that decision has been Accepted.
+([ADR, PR #36](https://github.com/BobasB/tso/pull/36)). This decision
+defines file contracts independently of their implementation location.
 
 ## Decision Drivers
 
@@ -32,7 +33,7 @@ does not assume that decision has been Accepted.
 
 ## Decision
 
-Recommend the following policy for maintainer review. Examples are illustrative,
+The following policy is Accepted. Examples are illustrative,
 not claims that formats or datasets already exist.
 
 ### Version concepts and placement
@@ -66,8 +67,8 @@ Validation succeeds only when all applicable conditions pass.
 | Unknown field in a dataset or profile, including a nested object | Reject with a file-validation error identifying the field; do not silently discard, preserve, or merely warn. Pydantic implementations should use `extra=forbid`. |
 | Profile `dataset_version` or `game_version` differs from the selected dataset's corresponding version | Reject the profile/dataset pairing with a data-version-mismatch error identifying expected and actual versions. Do not simulate, optimize, or generate a guide with the pairing. |
 
-The mismatch rejection is a recommendation, not an accepted decision: a warning
-alone could silently apply different definitions to player-owned references.
+Mismatch rejection is the accepted behavior: a warning alone could silently
+apply different definitions to player-owned references.
 The caller can select the matching dataset or explicitly obtain a compatible
 profile through a future supported process; no automatic rebinding is implied.
 Errors are conceptual categories, not a prescribed exception class or HTTP
@@ -86,7 +87,7 @@ partially using invalid files.
   unknown fields for M1 instead.
 - **Warn on profile/dataset mismatch:** allows continued use with newer data,
   but may change referenced definitions and undermine reproducibility. Reject
-  the pairing instead, pending maintainer review.
+  the pairing instead.
 
 ## Consequences
 
@@ -100,19 +101,16 @@ partially using invalid files.
 
 ## Implementation Notes
 
-This ADR is Proposed, not approval to implement it. Maintainer acceptance is
-required before the dependent dataset schema/versioning
-([#32](https://github.com/BobasB/tso/issues/32)) and profile import/export
-([#34](https://github.com/BobasB/tso/issues/34)) work. The separate
-model-location proposal in #26 also requires review. No models, validators, or
-migration framework are introduced here; versioned migrations remain deferred
-to M10 or a separately approved decision. After acceptance, implementing
-issues should update `docs/DATA_MODEL.md` and `docs/SPECIFICATION.md`.
+The dependent dataset schema/versioning ([#32](https://github.com/BobasB/tso/issues/32))
+and profile import/export ([#34](https://github.com/BobasB/tso/issues/34))
+work follows this decision. No models, validators, or migration framework are
+introduced here; versioned migrations remain deferred to M10 or a separately
+approved decision.
 
 ## References
 
 - [Issue #27](https://github.com/BobasB/tso/issues/27) and [M1 parent #2](https://github.com/BobasB/tso/issues/2)
-- [Model-location proposal #26](https://github.com/BobasB/tso/issues/26) and [PR #36](https://github.com/BobasB/tso/pull/36)
+- [Model-location issue #26](https://github.com/BobasB/tso/issues/26) and [PR #36](https://github.com/BobasB/tso/pull/36)
 - [AI Agent Guidelines](../AI_AGENT_GUIDELINES.md), [Data Model](../DATA_MODEL.md), and [Specification](../SPECIFICATION.md)
 - [Architecture: reproducibility and cache invalidation](../ARCHITECTURE.md) and [Roadmap](../ROADMAP.md)
 - [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
